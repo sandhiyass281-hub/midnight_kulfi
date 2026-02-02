@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Midnight Kulfi</title>
+<style>
+    /* General Reset */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #ffecd2, #fcb69f);
+        color: #333;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .card {
+        background: #ffffffdd;
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        max-width: 400px;
+        width: 100%;
+        padding: 30px;
+        text-align: center;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    }
+
+    .logo {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        margin: 0 auto 20px;
+        object-fit: cover;
+        border: 4px solid #fcb69f;
+    }
+
+    h1 {
+        font-size: 2em;
+        color: #ff5e62;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        font-size: 1.3em;
+        color: #ff7e5f;
+        margin: 20px 0 10px;
+    }
+
+    p {
+        font-size: 1em;
+        line-height: 1.5;
+        margin-bottom: 15px;
+    }
+
+    .menu {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .menu-item {
+        background: #ffecd2;
+        border-radius: 10px;
+        padding: 10px;
+        transition: background 0.3s;
+    }
+
+    .menu-item:hover {
+        background: #fcb69f;
+        cursor: pointer;
+        color: #fff;
+    }
+
+    .contact {
+        margin-top: 20px;
+        font-size: 0.9em;
+    }
+
+    .contact a {
+        color: #ff5e62;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* Simple JS animation for greeting */
+    #greeting {
+        font-size: 1.2em;
+        color: #ff7e5f;
+        margin-bottom: 15px;
+        animation: fadeIn 2s ease forwards;
+        opacity: 0;
+    }
+
+    @keyframes fadeIn {
+        to { opacity: 1; }
+    }
+
+    @media (max-width: 450px) {
+        .card {
+            padding: 20px;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <img src="kulfi.jpg" alt="Midnight Kulfi Logo" class="logo">
+    
+    <h1>Midnight Kulfi</h1>
+    
+    <div id="greeting"></div>
+    
+    <h2>About Us</h2>
+    <p>We serve delicious kulfi and ice creams, specially crafted to make your nights sweeter. From classic flavors to exotic twists, Midnight Kulfi is your ultimate dessert destination.</p>
+    
+    <h2>Our Menu</h2>
+    <div class="menu">
+        <div class="menu-item">Mango Kulfi</div>
+        <div class="menu-item">Chocolate Delight</div>
+        <div class="menu-item">Pista Special</div>
+        <div class="menu-item">Rose & Saffron</div>
+        <div class="menu-item">Falooda Fusion</div>
+    </div>
+    
+    <div class="contact">
+        <p>📞 <a href="tel:+919629361627">+919629361627</a></p>
+        <p>📍 Thanjavur</p>
+    </div>
+</div>
+
+<script>
+    // Dynamic greeting based on time
+    const greeting = document.getElementById('greeting');
+    const hour = new Date().getHours();
+    if(hour < 12) {
+        greeting.textContent = "Good Morning! Sweeten your day with Kulfi 🍦";
+    } else if(hour < 18) {
+        greeting.textContent = "Good Afternoon! Cool down with our Kulfi 🍧";
+    } else {
+        greeting.textContent = "Good Evening! Midnight Kulfi awaits you 🌙";
+    }
+</script>
+
+</body>
+</html>
